@@ -1,0 +1,1028 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--sp:#0a0e1a;--ice:#1D9E75;--iceL:#E1F5EE;--iceD:#085041;--warn:#BA7517;--warnL:#FAEEDA;--danger:#A32D2D;--dangerL:#FCEBEB;--safe:#3B6D11;--safeL:#EAF3DE;--info:#185FA5;--infoL:#E6F1FB;--nav:56px}
+.app{display:flex;flex-direction:column;min-height:820px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-tertiary)}
+
+.topnav{display:flex;align-items:center;gap:0;padding:0 16px;background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);height:var(--nav);flex-shrink:0}
+.brand{display:flex;align-items:center;gap:8px;margin-right:24px;min-width:120px}
+.brand-icon{width:30px;height:30px;background:#1D9E75;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex-shrink:0}
+.brand-name{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.brand-sub{font-size:10px;color:var(--color-text-tertiary)}
+.nav-tabs{display:flex;gap:0;flex:1;overflow-x:auto}
+.ntab{display:flex;align-items:center;gap:6px;padding:0 14px;height:var(--nav);font-size:12px;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.ntab:hover{color:var(--color-text-primary);background:var(--color-background-secondary)}
+.ntab.active{color:#1D9E75;border-bottom-color:#1D9E75;font-weight:500}
+.ntab i{font-size:14px}
+.top-right{display:flex;align-items:center;gap:8px;margin-left:auto;padding-left:16px;flex-shrink:0}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.bs{background:var(--safeL);color:var(--safe)}
+.bw{background:var(--warnL);color:var(--warn)}
+.bd{background:var(--dangerL);color:var(--danger)}
+.bi{background:var(--infoL);color:var(--info)}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:var(--border-radius-md);font-size:12px;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);transition:all .15s}
+.btn:hover{background:var(--color-background-secondary)}
+.btn-p{background:#1D9E75;border-color:#1D9E75;color:#fff}
+.btn-p:hover{background:#0F6E56}
+
+.body{display:flex;flex:1;overflow:hidden}
+.page{display:none;flex:1;overflow-y:auto;padding:16px;flex-direction:column;gap:14px}
+.page.active{display:flex}
+
+.grid2{display:grid;grid-template-columns:1fr 260px;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.ch{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-bottom:0.5px solid var(--color-border-tertiary);gap:8px}
+.ct{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.ct i{font-size:14px;color:var(--color-text-secondary)}
+.cb{padding:14px}
+
+.kpi{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;cursor:pointer;transition:border-color .15s}
+.kpi:hover{border-color:var(--color-border-secondary)}
+.kv{font-size:22px;font-weight:500;color:var(--color-text-primary);margin-top:4px}
+.kl{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+.kd{font-size:11px;margin-top:6px;display:flex;align-items:center;gap:3px}
+.ku{color:var(--safe)}.kdown{color:var(--danger)}
+
+.map-wrap{position:relative;height:320px;background:#060a12;overflow:hidden;border-radius:0 0 var(--border-radius-lg) var(--border-radius-lg)}
+.map-canvas{width:100%;height:100%}
+.scan{position:absolute;top:0;left:0;right:0;height:2px;background:rgba(29,158,117,0.35);animation:scan 3.5s linear infinite;pointer-events:none}
+@keyframes scan{0%{top:0}100%{top:100%}}
+.map-legend{position:absolute;bottom:10px;left:10px;background:rgba(6,10,18,0.88);border:0.5px solid rgba(255,255,255,0.1);border-radius:var(--border-radius-md);padding:8px 10px}
+.li{display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,0.75);margin-bottom:3px}
+.li:last-child{margin:0}
+.ld{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.map-btns{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:4px}
+.mb{width:28px;height:28px;background:rgba(6,10,18,0.88);border:0.5px solid rgba(255,255,255,0.1);border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;cursor:pointer;color:rgba(255,255,255,0.7);font-size:13px;transition:all .15s}
+.mb:hover{background:rgba(29,158,117,0.2);color:#1D9E75;border-color:rgba(29,158,117,0.5)}
+.coord{position:absolute;bottom:10px;right:10px;background:rgba(6,10,18,0.88);border:0.5px solid rgba(255,255,255,0.1);border-radius:var(--border-radius-md);padding:5px 9px;font-size:10px;color:rgba(255,255,255,0.5);font-family:var(--font-mono)}
+.mtt{position:absolute;background:rgba(6,10,18,0.95);border:0.5px solid rgba(255,255,255,0.12);border-radius:var(--border-radius-md);padding:8px 11px;font-size:11px;color:rgba(255,255,255,0.85);pointer-events:none;display:none;z-index:20;min-width:160px}
+.mtt-t{font-weight:500;color:#fff;margin-bottom:5px;font-size:12px}
+.mtr{display:flex;justify-content:space-between;gap:14px;margin-top:2px}
+.mtk{color:rgba(255,255,255,0.5);font-size:10px}
+.mtv{color:#fff;font-weight:500;font-size:10px}
+.layer-row{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);flex-wrap:wrap}
+.chip{padding:3px 10px;border-radius:20px;font-size:11px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer;transition:all .15s}
+.chip.on{background:var(--infoL);color:var(--info);border-color:rgba(24,95,165,0.3)}
+.chip:hover:not(.on){border-color:var(--color-border-secondary);color:var(--color-text-primary)}
+
+.slist{overflow-y:auto;max-height:260px}
+.si{padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer;transition:background .12s}
+.si:hover,.si.sel{background:var(--infoL)}
+.sn{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+.sb{height:4px;border-radius:2px;margin:4px 0}
+.sm{font-size:10px;color:var(--color-text-tertiary)}
+
+.ai-area{padding:14px;display:flex;flex-direction:column;gap:10px}
+.ai-msg{padding:10px 12px;border-radius:var(--border-radius-md);font-size:12px;line-height:1.6;max-height:200px;overflow-y:auto}
+.ai-user{background:var(--infoL);color:var(--info);align-self:flex-end;margin-left:20px}
+.ai-bot{background:var(--color-background-secondary);color:var(--color-text-primary);border:0.5px solid var(--color-border-tertiary)}
+.ai-loading{color:var(--color-text-tertiary);font-style:italic}
+.ai-input-row{display:flex;gap:8px;align-items:flex-end}
+.ai-input-row textarea{flex:1;font-size:12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);padding:8px 10px;resize:none;font-family:var(--font-sans);min-height:36px;max-height:80px}
+.ai-presets{display:flex;flex-wrap:wrap;gap:5px}
+.preset{padding:4px 9px;border-radius:20px;font-size:11px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer;transition:all .15s}
+.preset:hover{border-color:var(--color-border-secondary);color:var(--color-text-primary)}
+
+.prog-track{height:5px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden;margin:5px 0}
+.prog-fill{height:100%;border-radius:3px;background:#1D9E75;transition:width .4s}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat-box{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:9px 11px}
+.sv{font-size:17px;font-weight:500;color:var(--color-text-primary)}
+.sl{font-size:10px;color:var(--color-text-tertiary);margin-top:1px}
+
+.hitem{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);cursor:pointer;transition:border-color .15s;margin-bottom:5px}
+.hitem:hover{border-color:var(--color-border-secondary)}
+.hico{width:30px;height:30px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.hcrit .hico{background:var(--dangerL);color:var(--danger)}
+.hmed .hico{background:var(--warnL);color:var(--warn)}
+.hlow .hico{background:var(--infoL);color:var(--info)}
+
+.bar-chart{display:flex;align-items:flex-end;gap:3px;height:80px;margin-top:8px}
+.b{flex:1;border-radius:3px 3px 0 0;min-height:3px;cursor:pointer;transition:opacity .15s}
+.b:hover{opacity:.75}
+.blbls{display:flex;gap:3px;margin-top:3px}
+.bl{flex:1;text-align:center;font-size:9px;color:var(--color-text-tertiary)}
+
+.conc-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:500}
+.conc-high{background:var(--safeL);color:var(--safe)}
+.conc-med{background:var(--infoL);color:var(--info)}
+.conc-low{background:var(--warnL);color:var(--warn)}
+
+.obj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.obj-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;cursor:pointer;transition:all .15s}
+.obj-card:hover{border-color:#1D9E75;background:var(--iceL)}
+.obj-card.done{border-color:#1D9E75}
+.obj-icon{width:36px;height:36px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px}
+.obj-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.obj-desc{font-size:11px;color:var(--color-text-secondary);line-height:1.5}
+.obj-status{display:flex;align-items:center;gap:5px;margin-top:8px;font-size:11px}
+
+.ds-row{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer;transition:background .12s}
+.ds-row:hover{background:var(--color-background-secondary)}
+.ds-icon{width:32px;height:32px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ds-info{flex:1;min-width:0}
+.ds-name{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.ds-meta{font-size:10px;color:var(--color-text-tertiary);margin-top:1px}
+.ds-status{font-size:11px;font-weight:500}
+
+.path-canvas{width:100%;height:220px;border-radius:0 0 var(--border-radius-lg) var(--border-radius-lg)}
+
+.model-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:500;margin:2px}
+.m-active{background:var(--safeL);color:var(--safe)}
+.m-idle{background:var(--color-background-secondary);color:var(--color-text-tertiary);border:0.5px solid var(--color-border-tertiary)}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#1D9E75;display:inline-block;animation:pulse 1.8s ease-in-out infinite;margin-right:5px}
+</style>
+
+<h2 class="sr-only">LunarAI — Chandrayaan-2 ice detection, landing site selection, and rover path planning platform</h2>
+
+<div class="app">
+<div class="topnav">
+  <div class="brand">
+    <div class="brand-icon"><i class="ti ti-moon" aria-hidden="true"></i></div>
+    <div><div class="brand-name">LunarAI</div><div class="brand-sub">Chandrayaan-2</div></div>
+  </div>
+  <div class="nav-tabs">
+    <div class="ntab active" onclick="goPage('overview',this)"><i class="ti ti-dashboard" aria-hidden="true"></i> Overview</div>
+    <div class="ntab" onclick="goPage('ice',this)"><i class="ti ti-snowflake" aria-hidden="true"></i> Ice Detection</div>
+    <div class="ntab" onclick="goPage('landing',this)"><i class="ti ti-target" aria-hidden="true"></i> Landing Sites</div>
+    <div class="ntab" onclick="goPage('rover',this)"><i class="ti ti-robot" aria-hidden="true"></i> Rover Path</div>
+    <div class="ntab" onclick="goPage('hazard',this)"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Hazards</div>
+    <div class="ntab" onclick="goPage('datasets',this)"><i class="ti ti-database" aria-hidden="true"></i> Datasets</div>
+    <div class="ntab" onclick="goPage('ai',this)"><i class="ti ti-brain" aria-hidden="true"></i> AI Assistant</div>
+  </div>
+  <div class="top-right">
+    <span><span class="live-dot"></span><span style="font-size:11px;color:var(--color-text-secondary)">SAR Live</span></span>
+    <span class="badge bs">Sol 482</span>
+    <button class="btn btn-p" onclick="runAI('Generate a complete scientific summary report for the current Chandrayaan-2 south polar ice detection session including all 6 mission objectives status.')"><i class="ti ti-download" aria-hidden="true"></i> Export</button>
+  </div>
+</div>
+
+<div class="body">
+
+<div id="page-overview" class="page active">
+  <div class="grid4">
+    <div class="kpi" onclick="goPageBtn('ice')">
+      <i class="ti ti-snowflake" style="font-size:18px;color:#185FA5" aria-hidden="true"></i>
+      <div class="kv" id="kpi-ice">78.4%</div><div class="kl">Ice probability score</div>
+      <div class="kd ku"><i class="ti ti-trending-up" style="font-size:11px" aria-hidden="true"></i> +3.2% this orbit</div>
+    </div>
+    <div class="kpi" onclick="goPageBtn('landing')">
+      <i class="ti ti-target" style="font-size:18px;color:#1D9E75" aria-hidden="true"></i>
+      <div class="kv" id="kpi-sites">14</div><div class="kl">Safe landing candidates</div>
+      <div class="kd ku"><i class="ti ti-trending-up" style="font-size:11px" aria-hidden="true"></i> 2 new sites found</div>
+    </div>
+    <div class="kpi" onclick="goPageBtn('hazard')">
+      <i class="ti ti-alert-triangle" style="font-size:18px;color:#BA7517" aria-hidden="true"></i>
+      <div class="kv" id="kpi-haz">7</div><div class="kl">Active hazard zones</div>
+      <div class="kd kdown"><i class="ti ti-trending-up" style="font-size:11px" aria-hidden="true"></i> 1 new crater</div>
+    </div>
+    <div class="kpi" onclick="goPageBtn('ai')">
+      <i class="ti ti-brain" style="font-size:18px;color:#533AB7" aria-hidden="true"></i>
+      <div class="kv" id="kpi-conf">91.2%</div><div class="kl">AI model confidence</div>
+      <div class="kd ku"><i class="ti ti-trending-up" style="font-size:11px" aria-hidden="true"></i> U-Net + ViT</div>
+    </div>
+  </div>
+
+  <div class="obj-grid">
+    <div class="obj-card done" onclick="goPageBtn('ice')">
+      <div class="obj-icon" style="background:#E6F1FB;color:#185FA5"><i class="ti ti-snowflake" aria-hidden="true"></i></div>
+      <div class="obj-title">Detect subsurface ice</div>
+      <div class="obj-desc">DFSAR dual-frequency radar analysis with U-Net segmentation across south polar PSRs</div>
+      <div class="obj-status"><span class="badge bs"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i> Active</span><span style="font-size:10px;color:var(--color-text-tertiary);margin-left:4px">78.4% avg confidence</span></div>
+    </div>
+    <div class="obj-card done" onclick="goPageBtn('ice')">
+      <div class="obj-icon" style="background:#EAF3DE;color:#3B6D11"><i class="ti ti-chart-pie" aria-hidden="true"></i></div>
+      <div class="obj-title">Classify ice concentration</div>
+      <div class="obj-desc">High / Medium / Low classification using EfficientNet + XGBoost ensemble on radar + IIRS</div>
+      <div class="obj-status"><span class="badge bs"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i> Active</span><span style="font-size:10px;color:var(--color-text-tertiary);margin-left:4px">3 classes, 89% F1</span></div>
+    </div>
+    <div class="obj-card done" onclick="goPageBtn('ice')">
+      <div class="obj-icon" style="background:#EEEDFE;color:#534AB7"><i class="ti ti-map-2" aria-hidden="true"></i></div>
+      <div class="obj-title">Generate probability map</div>
+      <div class="obj-desc">Real-time ice probability heatmap fusing OHRC imagery + LOLA DEM + DFSAR backscatter</div>
+      <div class="obj-status"><span class="badge bs"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i> Live</span><span style="font-size:10px;color:var(--color-text-tertiary);margin-left:4px">50m resolution</span></div>
+    </div>
+    <div class="obj-card done" onclick="goPageBtn('landing')">
+      <div class="obj-icon" style="background:#E1F5EE;color:#0F6E56"><i class="ti ti-target" aria-hidden="true"></i></div>
+      <div class="obj-title">Identify safe landing zones</div>
+      <div class="obj-desc">Multi-factor scoring: slope &lt;15°, boulder density, illumination, proximity to ice deposits</div>
+      <div class="obj-status"><span class="badge bs"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i> Active</span><span style="font-size:10px;color:var(--color-text-tertiary);margin-left:4px">14 candidates ranked</span></div>
+    </div>
+    <div class="obj-card done" onclick="goPageBtn('rover')">
+      <div class="obj-icon" style="background:#FAEEDA;color:#854F0B"><i class="ti ti-route" aria-hidden="true"></i></div>
+      <div class="obj-title">Optimal rover traversal</div>
+      <div class="obj-desc">Reinforcement learning path planning avoiding hazards, maximising science stops and battery life</div>
+      <div class="obj-status"><span class="badge bs"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i> Computed</span><span style="font-size:10px;color:var(--color-text-tertiary);margin-left:4px">12.4km, 94% safe</span></div>
+    </div>
+    <div class="obj-card done" onclick="goPageBtn('hazard')">
+      <div class="obj-icon" style="background:#FCEBEB;color:#A32D2D"><i class="ti ti-shield-check" aria-hidden="true"></i></div>
+      <div class="obj-title">Reduce mission risk</div>
+      <div class="obj-desc">YOLOv11 real-time hazard detection: craters, boulders, steep slopes, permanent shadow regions</div>
+      <div class="obj-status"><span class="badge bs"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i> Monitoring</span><span style="font-size:10px;color:var(--color-text-tertiary);margin-left:4px">7 hazards tracked</span></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="ch"><div class="ct"><i class="ti ti-map" aria-hidden="true"></i> Live ice probability map</div>
+        <div style="display:flex;gap:6px">
+          <div class="chip on" onclick="toggleL(this,'ice')">Ice</div>
+          <div class="chip on" onclick="toggleL(this,'haz')">Hazards</div>
+          <div class="chip on" onclick="toggleL(this,'sit')">Sites</div>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <div class="scan"></div>
+        <canvas class="map-canvas" id="mc1"></canvas>
+        <div class="map-btns">
+          <div class="mb" onclick="alert('Zoom in')"><i class="ti ti-plus" aria-hidden="true"></i></div>
+          <div class="mb" onclick="alert('Zoom out')"><i class="ti ti-minus" aria-hidden="true"></i></div>
+          <div class="mb" onclick="goPageBtn('rover')"><i class="ti ti-route" aria-hidden="true"></i></div>
+        </div>
+        <div class="map-legend">
+          <div class="li"><div class="ld" style="background:rgba(29,158,117,0.9)"></div>High ice &gt;70%</div>
+          <div class="li"><div class="ld" style="background:rgba(55,138,221,0.8)"></div>Moderate 40–70%</div>
+          <div class="li"><div class="ld" style="background:rgba(186,117,23,0.9)"></div>Crater / hazard</div>
+          <div class="li"><div class="ld" style="background:#EF9F27;border:2px solid #fff"></div>Landing site</div>
+        </div>
+        <div class="coord" id="coord1">88.0°S  0.0°E</div>
+        <div class="mtt" id="tt1">
+          <div class="mtt-t" id="ttt1">Zone</div>
+          <div class="mtr"><span class="mtk">Ice prob.</span><span class="mtv" id="ttp1">—</span></div>
+          <div class="mtr"><span class="mtk">Concentration</span><span class="mtv" id="ttc1">—</span></div>
+          <div class="mtr"><span class="mtk">Depth est.</span><span class="mtv" id="ttd1">—</span></div>
+          <div class="mtr"><span class="mtk">Safety</span><span class="mtv" id="tts1">—</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card">
+        <div class="ch"><div class="ct"><i class="ti ti-list-numbers" aria-hidden="true"></i> Landing rank</div><span class="badge bi">14 sites</span></div>
+        <div class="slist" id="slist1"></div>
+        <div style="padding:10px 14px"><button class="btn btn-p" style="width:100%;justify-content:center;font-size:12px" onclick="goPageBtn('landing')"><i class="ti ti-target" aria-hidden="true"></i> Full analysis ↗</button></div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i> Ice depth (DFSAR)</div></div>
+        <div class="cb" style="padding-top:8px">
+          <div style="font-size:17px;font-weight:500;color:var(--color-text-primary)">1.8–4.2m <span style="font-size:11px;font-weight:400;color:var(--color-text-tertiary)">estimated</span></div>
+          <div class="bar-chart" id="bc1"></div>
+          <div class="blbls" id="bl1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-ice" class="page">
+  <div class="grid4">
+    <div class="kpi"><i class="ti ti-snowflake" style="font-size:18px;color:#185FA5" aria-hidden="true"></i><div class="kv">78.4%</div><div class="kl">Overall ice probability</div></div>
+    <div class="kpi"><i class="ti ti-chart-pie" style="font-size:18px;color:#1D9E75" aria-hidden="true"></i><div class="kv">312 km²</div><div class="kl">Ice-bearing area</div></div>
+    <div class="kpi"><i class="ti ti-layers" style="font-size:18px;color:#533AB7" aria-hidden="true"></i><div class="kv">1.8–4.2m</div><div class="kl">Estimated depth range</div></div>
+    <div class="kpi"><i class="ti ti-brain" style="font-size:18px;color:#BA7517" aria-hidden="true"></i><div class="kv">89.3%</div><div class="kl">Classification F1 score</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="ch"><div class="ct"><i class="ti ti-map-2" aria-hidden="true"></i> Ice probability map + concentration</div>
+        <div style="display:flex;gap:5px">
+          <div class="chip on" onclick="this.classList.toggle('on')">DFSAR</div>
+          <div class="chip on" onclick="this.classList.toggle('on')">OHRC</div>
+          <div class="chip" onclick="this.classList.toggle('on')">IIRS</div>
+          <div class="chip" onclick="this.classList.toggle('on')">LOLA</div>
+        </div>
+      </div>
+      <div class="map-wrap" style="height:290px">
+        <div class="scan"></div>
+        <canvas class="map-canvas" id="mc2"></canvas>
+        <div class="map-legend">
+          <div class="li"><div class="ld" style="background:rgba(29,158,117,0.95)"></div>High (&gt;70%)</div>
+          <div class="li"><div class="ld" style="background:rgba(55,138,221,0.85)"></div>Medium (40–70%)</div>
+          <div class="li"><div class="ld" style="background:rgba(99,153,34,0.7)"></div>Low (&lt;40%)</div>
+        </div>
+        <div class="coord" id="coord2">88.0°S  0.0°E</div>
+        <div class="mtt" id="tt2">
+          <div class="mtt-t" id="ttt2">Zone</div>
+          <div class="mtr"><span class="mtk">Ice prob.</span><span class="mtv" id="ttp2">—</span></div>
+          <div class="mtr"><span class="mtk">Class</span><span class="mtv" id="ttcl2">—</span></div>
+          <div class="mtr"><span class="mtk">Depth</span><span class="mtv" id="ttd2">—</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card">
+        <div class="ch"><div class="ct"><i class="ti ti-chart-pie" aria-hidden="true"></i> Ice classification</div></div>
+        <div class="cb">
+          <div style="margin-bottom:10px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>High concentration</span><span style="font-weight:500;color:var(--safe)">38%</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:38%;background:#1D9E75"></div></div>
+          </div>
+          <div style="margin-bottom:10px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>Medium concentration</span><span style="font-weight:500;color:#185FA5">35%</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:35%;background:#378ADD"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>Low concentration</span><span style="font-weight:500;color:#BA7517">27%</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:27%;background:#EF9F27"></div></div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap">
+            <span class="conc-pill conc-high"><i class="ti ti-snowflake" style="font-size:11px" aria-hidden="true"></i> 119 km²</span>
+            <span class="conc-pill conc-med"><i class="ti ti-snowflake" style="font-size:11px" aria-hidden="true"></i> 109 km²</span>
+            <span class="conc-pill conc-low"><i class="ti ti-snowflake" style="font-size:11px" aria-hidden="true"></i> 84 km²</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ct"><i class="ti ti-brain" aria-hidden="true"></i> AI models active</div></div>
+        <div class="cb" style="display:flex;flex-wrap:wrap;gap:0">
+          <span class="model-pill m-active"><i class="ti ti-check" style="font-size:9px" aria-hidden="true"></i>U-Net seg.</span>
+          <span class="model-pill m-active"><i class="ti ti-check" style="font-size:9px" aria-hidden="true"></i>DeepLabV3+</span>
+          <span class="model-pill m-active"><i class="ti ti-check" style="font-size:9px" aria-hidden="true"></i>EfficientNet</span>
+          <span class="model-pill m-active"><i class="ti ti-check" style="font-size:9px" aria-hidden="true"></i>ViT</span>
+          <span class="model-pill m-active"><i class="ti ti-check" style="font-size:9px" aria-hidden="true"></i>XGBoost</span>
+          <span class="model-pill m-idle">LSTM</span>
+          <span class="model-pill m-idle">GNN</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i> Depth profile</div></div>
+        <div class="cb" style="padding-top:6px">
+          <div class="bar-chart" id="bc2"></div>
+          <div class="blbls" id="bl2"></div>
+          <div style="font-size:10px;color:var(--color-text-tertiary);margin-top:6px">DFSAR backscatter · 12 profiles</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct"><i class="ti ti-brain" aria-hidden="true"></i> AI ice analysis — ask anything</div></div>
+    <div id="ice-ai-area" class="ai-area">
+      <div class="ai-msg ai-bot">Ice detection engine ready. I can analyze subsurface ice distribution, classify concentration zones, estimate depths, and explain model confidence for any region.</div>
+      <div class="ai-presets">
+        <div class="preset" onclick="quickAI('ice','Analyze ice concentration in Zone α (Shackleton Rim) using DFSAR data and classify as High/Medium/Low with confidence scores')">Zone α analysis</div>
+        <div class="preset" onclick="quickAI('ice','Compare ice probability across all 5 detected zones and rank them by ice resource potential for ISRO mission planning')">Compare all zones</div>
+        <div class="preset" onclick="quickAI('ice','Explain how U-Net segmentation detects subsurface ice from Chandrayaan-2 DFSAR radar backscatter data')">How U-Net works</div>
+        <div class="preset" onclick="quickAI('ice','What is the estimated total water ice volume in the south polar region based on current probability maps?')">Total ice volume</div>
+      </div>
+      <div class="ai-input-row">
+        <textarea id="ice-input" placeholder="Ask about ice detection, concentration, depth estimates..." rows="2"></textarea>
+        <button class="btn btn-p" onclick="sendAI('ice')"><i class="ti ti-send" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-landing" class="page">
+  <div class="grid4">
+    <div class="kpi"><i class="ti ti-target" style="font-size:18px;color:#1D9E75" aria-hidden="true"></i><div class="kv">14</div><div class="kl">Candidate sites</div></div>
+    <div class="kpi"><i class="ti ti-trending-up" style="font-size:18px;color:#185FA5" aria-hidden="true"></i><div class="kv">92%</div><div class="kl">Top site score (SH-01)</div></div>
+    <div class="kpi"><i class="ti ti-sun" style="font-size:18px;color:#BA7517" aria-hidden="true"></i><div class="kv">78%</div><div class="kl">Best solar illumination</div></div>
+    <div class="kpi"><i class="ti ti-slope-descend" style="font-size:18px;color:#533AB7" aria-hidden="true"></i><div class="kv">4.2°</div><div class="kl">Minimum slope found</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="ch"><div class="ct"><i class="ti ti-map" aria-hidden="true"></i> Landing site map</div></div>
+      <div class="map-wrap" style="height:300px">
+        <div class="scan"></div>
+        <canvas class="map-canvas" id="mc3"></canvas>
+        <div class="coord" id="coord3">88.0°S  0.0°E</div>
+        <div class="mtt" id="tt3">
+          <div class="mtt-t" id="ttt3">Site</div>
+          <div class="mtr"><span class="mtk">Score</span><span class="mtv" id="ttp3">—</span></div>
+          <div class="mtr"><span class="mtk">Slope</span><span class="mtv" id="ttc3">—</span></div>
+          <div class="mtr"><span class="mtk">Sunlit</span><span class="mtv" id="ttd3">—</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card">
+        <div class="ch"><div class="ct"><i class="ti ti-list-check" aria-hidden="true"></i> Ranked candidates</div><span class="badge bs">XGBoost ranked</span></div>
+        <div class="slist" id="slist2" style="max-height:220px"></div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ct"><i class="ti ti-adjustments" aria-hidden="true"></i> Safety factors</div></div>
+        <div class="cb">
+          <div id="site-detail" style="font-size:12px;color:var(--color-text-secondary)">Select a landing site to see detailed factor breakdown.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct"><i class="ti ti-brain" aria-hidden="true"></i> Landing site AI assistant</div></div>
+    <div id="land-ai-area" class="ai-area">
+      <div class="ai-msg ai-bot">Landing site analysis ready. I can explain site rankings, SHAP feature importance, slope safety analysis, and recommend optimal touchdown parameters for any candidate.</div>
+      <div class="ai-presets">
+        <div class="preset" onclick="quickAI('land','Explain why SH-01 Shackleton Rim is the top-ranked landing site using SHAP feature importance analysis')">SH-01 SHAP explain</div>
+        <div class="preset" onclick="quickAI('land','Compare SH-01 and SH-03 landing sites across all safety factors: slope, boulders, illumination, ice access, and communication')">SH-01 vs SH-03</div>
+        <div class="preset" onclick="quickAI('land','What slope threshold is safe for lunar lander touchdown and which sites meet this criterion?')">Slope safety rules</div>
+        <div class="preset" onclick="quickAI('land','Recommend the best landing site for a water ice mining mission with maximum ice access and 6-month operational window')">Ice mining site</div>
+      </div>
+      <div class="ai-input-row">
+        <textarea id="land-input" placeholder="Ask about landing site safety, rankings, terrain factors..." rows="2"></textarea>
+        <button class="btn btn-p" onclick="sendAI('land')"><i class="ti ti-send" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-rover" class="page">
+  <div class="grid4">
+    <div class="kpi"><i class="ti ti-route" style="font-size:18px;color:#1D9E75" aria-hidden="true"></i><div class="kv">12.4km</div><div class="kl">Planned traverse</div></div>
+    <div class="kpi"><i class="ti ti-shield-check" style="font-size:18px;color:#185FA5" aria-hidden="true"></i><div class="kv">94%</div><div class="kl">Path safety score</div></div>
+    <div class="kpi"><i class="ti ti-map-pin" style="font-size:18px;color:#533AB7" aria-hidden="true"></i><div class="kv">8</div><div class="kl">Science waypoints</div></div>
+    <div class="kpi"><i class="ti ti-clock" style="font-size:18px;color:#BA7517" aria-hidden="true"></i><div class="kv">47h</div><div class="kl">Estimated duration</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="ch"><div class="ct"><i class="ti ti-route" aria-hidden="true"></i> Rover traverse map</div>
+        <div style="display:flex;gap:5px">
+          <div class="chip on" onclick="this.classList.toggle('on');drawRover()">Path</div>
+          <div class="chip on" onclick="this.classList.toggle('on');drawRover()">Waypoints</div>
+          <div class="chip on" onclick="this.classList.toggle('on');drawRover()">Hazards</div>
+        </div>
+      </div>
+      <div class="map-wrap" style="height:280px"><div class="scan"></div><canvas class="map-canvas" id="mc4"></canvas></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card">
+        <div class="ch"><div class="ct"><i class="ti ti-robot" aria-hidden="true"></i> Traverse progress</div></div>
+        <div class="cb">
+          <div class="stat-grid">
+            <div class="stat-box"><div class="sv">4.7km</div><div class="sl">Distance covered</div></div>
+            <div class="stat-box"><div class="sv">38%</div><div class="sl">Mission complete</div></div>
+            <div class="stat-box"><div class="sv">3/8</div><div class="sl">Stops reached</div></div>
+            <div class="stat-box"><div class="sv">73%</div><div class="sl">Battery remaining</div></div>
+          </div>
+          <div style="margin-top:12px;font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:5px">Mission progress</div>
+          <div class="prog-track"><div class="prog-fill" id="rovp" style="width:38%"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--color-text-tertiary);margin-top:3px"><span>SH-01 Landing</span><span>Ice Zone α</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ct"><i class="ti ti-map-pin" aria-hidden="true"></i> Waypoints</div></div>
+        <div id="wp-list" style="max-height:180px;overflow-y:auto"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct"><i class="ti ti-brain" aria-hidden="true"></i> Rover navigation AI</div></div>
+    <div id="rover-ai-area" class="ai-area">
+      <div class="ai-msg ai-bot">Rover navigation AI ready. Using reinforcement learning for path optimization, real-time hazard avoidance, and energy management across the 12.4km traverse to Ice Zone α.</div>
+      <div class="ai-presets">
+        <div class="preset" onclick="quickAI('rover','Generate an optimized 12.4km rover traverse plan from SH-01 to Ice Zone α with all 8 science waypoints, hazard avoidance routes, and energy budget')">Plan full traverse</div>
+        <div class="preset" onclick="quickAI('rover','The rover has encountered boulder field B-09. Suggest an alternative route that avoids this hazard while minimizing detour distance')">Reroute at B-09</div>
+        <div class="preset" onclick="quickAI('rover','Optimize the rover sampling schedule at all 8 science waypoints to maximize ice core collection within 47-hour operational window')">Optimize sampling</div>
+        <div class="preset" onclick="quickAI('rover','Battery is at 73% at waypoint 3. Predict energy consumption for remaining traverse and recommend any sleep/wake cycle adjustments')">Energy forecast</div>
+      </div>
+      <div class="ai-input-row">
+        <textarea id="rover-input" placeholder="Ask about path planning, waypoints, energy, hazard avoidance..." rows="2"></textarea>
+        <button class="btn btn-p" onclick="sendAI('rover')"><i class="ti ti-send" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-hazard" class="page">
+  <div class="grid4">
+    <div class="kpi"><i class="ti ti-circle-dotted" style="font-size:18px;color:#A32D2D" aria-hidden="true"></i><div class="kv">4</div><div class="kl">Craters mapped</div></div>
+    <div class="kpi"><i class="ti ti-stack-2" style="font-size:18px;color:#BA7517" aria-hidden="true"></i><div class="kv">18/km²</div><div class="kl">Max boulder density</div></div>
+    <div class="kpi"><i class="ti ti-slope-descend" style="font-size:18px;color:#533AB7" aria-hidden="true"></i><div class="kv">18.4°</div><div class="kl">Max slope detected</div></div>
+    <div class="kpi"><i class="ti ti-moon-stars" style="font-size:18px;color:#185FA5" aria-hidden="true"></i><div class="kv">3.8km²</div><div class="kl">PSR shadow area</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="ch"><div class="ct"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Active hazard zones</div><span class="badge bd">7 detected</span></div>
+      <div class="cb">
+        <div id="hazard-list"></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card">
+        <div class="ch"><div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i> Hazard severity breakdown</div></div>
+        <div class="cb" style="padding-top:8px">
+          <div style="margin-bottom:8px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>Critical (immediate risk)</span><span style="color:var(--danger);font-weight:500">2</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:29%;background:#E24B4A"></div></div>
+          </div>
+          <div style="margin-bottom:8px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>Moderate (plan around)</span><span style="color:var(--warn);font-weight:500">3</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:43%;background:#EF9F27"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>Low (monitor only)</span><span style="color:var(--info);font-weight:500">2</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:28%;background:#378ADD"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ct"><i class="ti ti-brain" aria-hidden="true"></i> Detection models</div></div>
+        <div class="cb">
+          <div style="display:flex;flex-wrap:wrap;gap:0">
+            <span class="model-pill m-active"><i class="ti ti-check" style="font-size:9px" aria-hidden="true"></i>YOLOv11</span>
+            <span class="model-pill m-active"><i class="ti ti-check" style="font-size:9px" aria-hidden="true"></i>Mask R-CNN</span>
+            <span class="model-pill m-active"><i class="ti ti-check" style="font-size:9px" aria-hidden="true"></i>Random Forest</span>
+            <span class="model-pill m-idle">LSTM</span>
+          </div>
+          <div style="margin-top:10px;font-size:11px;color:var(--color-text-tertiary)">YOLOv11 detection rate: 96.8% · False positive rate: 1.2%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct"><i class="ti ti-brain" aria-hidden="true"></i> Hazard analysis AI</div></div>
+    <div id="haz-ai-area" class="ai-area">
+      <div class="ai-msg ai-bot">Hazard detection engine active. YOLOv11 + Mask R-CNN monitoring all 7 hazard zones. Ask me about specific hazards, avoidance strategies, or risk reduction planning.</div>
+      <div class="ai-presets">
+        <div class="preset" onclick="quickAI('haz','Analyze crater C-14 (340m diameter, 62m depth) and compute the exclusion zone radius required for safe rover operations')">Crater C-14 exclusion</div>
+        <div class="preset" onclick="quickAI('haz','What are the primary hazards for a lander descending to SH-01? Rank by risk level and suggest mitigation strategies')">Landing risk analysis</div>
+        <div class="preset" onclick="quickAI('haz','Generate a mission risk reduction report covering all 7 detected hazards with mitigation plans and probability of mission success')">Risk reduction report</div>
+        <div class="preset" onclick="quickAI('haz','How does permanent shadow region SH-12 affect rover solar power and what operations can be performed inside it?')">PSR operations</div>
+      </div>
+      <div class="ai-input-row">
+        <textarea id="haz-input" placeholder="Ask about hazards, risk mitigation, crater analysis..." rows="2"></textarea>
+        <button class="btn btn-p" onclick="sendAI('haz')"><i class="ti ti-send" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-datasets" class="page">
+  <div class="card">
+    <div class="ch"><div class="ct"><i class="ti ti-database" aria-hidden="true"></i> Active datasets — Chandrayaan-2 + NASA LRO</div><span class="badge bs">5 connected</span></div>
+    <div id="ds-list"></div>
+  </div>
+  <div class="grid3">
+    <div class="card"><div class="ch"><div class="ct"><i class="ti ti-chart-area" aria-hidden="true"></i> Data coverage</div></div>
+      <div class="cb">
+        <div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>South pole region</span><span style="font-weight:500">94%</span></div><div class="prog-track"><div class="prog-fill" style="width:94%"></div></div></div>
+        <div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>Shackleton crater</span><span style="font-weight:500">100%</span></div><div class="prog-track"><div class="prog-fill" style="width:100%"></div></div></div>
+        <div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>PSR regions</span><span style="font-weight:500">71%</span></div><div class="prog-track"><div class="prog-fill" style="width:71%;background:#EF9F27"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>Nobile crater area</span><span style="font-weight:500">87%</span></div><div class="prog-track"><div class="prog-fill" style="width:87%"></div></div></div>
+      </div>
+    </div>
+    <div class="card"><div class="ch"><div class="ct"><i class="ti ti-upload" aria-hidden="true"></i> Upload new data</div></div>
+      <div class="cb">
+        <div style="border:1.5px dashed var(--color-border-secondary);border-radius:var(--border-radius-md);padding:24px;text-align:center;cursor:pointer" onclick="quickAI('ds','I want to upload new OHRC imagery for the Haworth crater region. What format should the file be in and how will it be processed?')">
+          <i class="ti ti-upload" style="font-size:24px;color:var(--color-text-tertiary)" aria-hidden="true"></i>
+          <div style="font-size:12px;color:var(--color-text-secondary);margin-top:8px">Drop GeoTIFF / HDF5 / PDS files</div>
+          <div style="font-size:11px;color:var(--color-text-tertiary);margin-top:4px">or click to browse</div>
+        </div>
+      </div>
+    </div>
+    <div class="card"><div class="ch"><div class="ct"><i class="ti ti-cpu" aria-hidden="true"></i> Processing queue</div></div>
+      <div class="cb">
+        <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px">3 / 12 jobs running</div>
+        <div class="prog-track"><div class="prog-fill" style="width:25%"></div></div>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;align-items:center;gap:8px;font-size:11px"><span class="live-dot"></span><span>DFSAR orbit #4217 processing</span></div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--color-text-secondary)"><i class="ti ti-clock" style="font-size:11px" aria-hidden="true"></i>OHRC mosaic queued</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--color-text-secondary)"><i class="ti ti-clock" style="font-size:11px" aria-hidden="true"></i>LOLA DEM fusion queued</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct"><i class="ti ti-brain" aria-hidden="true"></i> Dataset AI assistant</div></div>
+    <div id="ds-ai-area" class="ai-area">
+      <div class="ai-msg ai-bot">Dataset management assistant ready. I can help you query, process, fuse, and validate Chandrayaan-2 and NASA LRO datasets for ice detection analysis.</div>
+      <div class="ai-presets">
+        <div class="preset" onclick="quickAI('ds','Explain the difference between Chandrayaan-2 DFSAR S-band and L-band radar for ice detection and which is more effective')">DFSAR S vs L band</div>
+        <div class="preset" onclick="quickAI('ds','How should OHRC images, LOLA DEM, and DFSAR radar be fused together for optimal ice detection accuracy?')">Data fusion strategy</div>
+        <div class="preset" onclick="quickAI('ds','What preprocessing steps are needed for Chandrayaan-2 DFSAR data before feeding into the U-Net ice segmentation model?')">DFSAR preprocessing</div>
+        <div class="preset" onclick="quickAI('ds','Compare Chandrayaan-2 Mini-RF and NASA LRO Mini-RF radar capabilities for south polar ice characterization')">Chandrayaan vs LRO</div>
+      </div>
+      <div class="ai-input-row">
+        <textarea id="ds-input" placeholder="Ask about datasets, data fusion, preprocessing, APIs..." rows="2"></textarea>
+        <button class="btn btn-p" onclick="sendAI('ds')"><i class="ti ti-send" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-ai" class="page">
+  <div class="card" style="flex:1">
+    <div class="ch">
+      <div class="ct"><i class="ti ti-brain" aria-hidden="true"></i> LunarAI mission assistant — powered by Claude</div>
+      <span class="badge bs"><span class="live-dot" style="width:5px;height:5px;margin-right:3px"></span>Live</span>
+    </div>
+    <div id="main-ai-area" class="ai-area" style="min-height:320px">
+      <div class="ai-msg ai-bot" style="font-size:13px">
+        <strong style="font-weight:500">LunarAI Mission Assistant</strong> — I am connected to all mission objectives and datasets. I can:
+        <br><br>
+        · Detect and classify subsurface ice from DFSAR radar<br>
+        · Generate ice probability maps and concentration analysis<br>
+        · Rank and explain safe landing zone recommendations<br>
+        · Plan optimal rover traverse paths with hazard avoidance<br>
+        · Reduce mission risk with real-time hazard monitoring<br>
+        · Explain all AI decisions with SHAP / LIME analysis<br>
+        <br>Ask me anything about the Chandrayaan-2 south polar mission.
+      </div>
+      <div class="ai-presets">
+        <div class="preset" onclick="quickAI('main','Give me a complete mission briefing for Chandrayaan-2 south polar ice detection: all 6 objectives status, top landing site, rover position, and key risks')">Full mission briefing</div>
+        <div class="preset" onclick="quickAI('main','Generate a scientific report on subsurface ice detection results with ice probability scores, concentration classification, depth estimates, and data sources used')">Ice detection report</div>
+        <div class="preset" onclick="quickAI('main','What is the probability of mission success for a lander at SH-01 Shackleton Rim? Include ice access, landing safety, communication windows, and risk factors')">Mission success analysis</div>
+        <div class="preset" onclick="quickAI('main','Explain how the AI ensemble (U-Net + YOLOv11 + XGBoost + RL) works together to detect ice, identify hazards, rank landing sites, and plan rover paths')">AI system explainer</div>
+        <div class="preset" onclick="quickAI('main','What datasets from ISRO Chandrayaan-2 and NASA LRO are most critical for ice detection accuracy and why?')">Dataset importance</div>
+        <div class="preset" onclick="quickAI('main','Compare the south polar ice detection findings from Chandrayaan-2 with previous estimates from Clementine and LRO missions')">Compare missions</div>
+      </div>
+    </div>
+    <div style="padding:12px 14px;border-top:0.5px solid var(--color-border-tertiary)">
+      <div class="ai-input-row">
+        <textarea id="main-input" placeholder="Ask anything about the Chandrayaan-2 south polar ice detection mission..." rows="2" style="font-size:13px"></textarea>
+        <button class="btn btn-p" style="padding:8px 14px" onclick="sendAI('main')"><i class="ti ti-send" aria-hidden="true"></i> Send</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+const iceZones=[
+  {x:.28,y:.22,r:.09,prob:.87,name:'Zone α — Shackleton Rim',conc:'High',depth:'2.8–4.2m',safety:'High'},
+  {x:.58,y:.35,r:.07,prob:.74,name:'Zone β — Haworth',conc:'High',depth:'1.9–3.1m',safety:'High'},
+  {x:.42,y:.60,r:.11,prob:.63,name:'Zone γ — Nobile',conc:'Medium',depth:'1.2–2.4m',safety:'Moderate'},
+  {x:.72,y:.20,r:.06,prob:.55,name:'Zone δ — Amundsen',conc:'Medium',depth:'0.9–1.8m',safety:'Low'},
+  {x:.18,y:.65,r:.05,prob:.43,name:'Zone ε — Cabeus',conc:'Low',depth:'0.7–1.5m',safety:'Low'},
+];
+const craters=[
+  {x:.40,y:.28,r:.055,name:'Crater C-14',diam:'340m',depth:'62m'},
+  {x:.65,y:.55,r:.04,name:'Crater C-09',diam:'220m',depth:'38m'},
+  {x:.22,y:.45,r:.03,name:'Crater C-22',diam:'140m',depth:'24m'},
+  {x:.55,y:.75,r:.025,name:'Crater C-31',diam:'95m',depth:'15m'},
+];
+const sites=[
+  {x:.28,y:.18,name:'SH-01',score:92,slope:'4.2°',sunlit:'78%',ice:81,col:'#1D9E75'},
+  {x:.58,y:.30,name:'SH-03',score:84,slope:'5.8°',sunlit:'71%',ice:74,col:'#3B6D11'},
+  {x:.42,y:.65,name:'NE-07',score:71,slope:'9.1°',sunlit:'62%',ice:62,col:'#BA7517'},
+  {x:.72,y:.16,name:'MS-02',score:65,slope:'6.3°',sunlit:'85%',ice:58,col:'#639922'},
+  {x:.18,y:.70,name:'AM-05',score:48,slope:'14.7°',sunlit:'41%',ice:44,col:'#A32D2D'},
+];
+const allSites=[
+  {id:'SH-01',name:'Shackleton Rim',score:92,slope:'4.2°',sunlit:'78%',ice:81,badge:'Best'},
+  {id:'SH-03',name:'Haworth Edge',score:84,slope:'5.8°',sunlit:'71%',ice:74,badge:null},
+  {id:'NE-07',name:'Nobile Ejecta',score:71,slope:'9.1°',sunlit:'62%',ice:62,badge:'Review'},
+  {id:'MS-02',name:'Malapert Massif',score:65,slope:'6.3°',sunlit:'85%',ice:58,badge:null},
+  {id:'AM-05',name:'Amundsen Basin',score:48,slope:'14.7°',sunlit:'41%',ice:44,badge:'Risky'},
+];
+const waypoints=[
+  {n:'WP-0',label:'SH-01 landing',done:true,sci:'Deploy instruments'},
+  {n:'WP-1',label:'Rim survey',done:true,sci:'APXS soil analysis'},
+  {n:'WP-2',label:'Shadow boundary',done:true,sci:'Thermal gradient'},
+  {n:'WP-3',label:'Ice exposure A',done:false,sci:'Core sample #1'},
+  {n:'WP-4',label:'Crater rim N',done:false,sci:'Radar sounding'},
+  {n:'WP-5',label:'Ice exposure B',done:false,sci:'Core sample #2'},
+  {n:'WP-6',label:'High-ice zone α',done:false,sci:'Resource mapping'},
+  {n:'WP-7',label:'Science camp',done:false,sci:'Long-stay analysis'},
+];
+const datasets=[
+  {name:'Chandrayaan-2 DFSAR',src:'ISRO',type:'Radar SAR',size:'2.4 TB',status:'Active',col:'#1D9E75',ico:'ti-satellite'},
+  {name:'Chandrayaan-2 OHRC',src:'ISRO',type:'High-res imagery',size:'890 GB',status:'Active',col:'#185FA5',ico:'ti-camera'},
+  {name:'Chandrayaan-2 TMC',src:'ISRO',type:'Terrain mapping',size:'340 GB',status:'Active',col:'#534AB7',ico:'ti-map-2'},
+  {name:'LRO LOLA DEM',src:'NASA',type:'Elevation model',size:'1.1 TB',status:'Active',col:'#BA7517',ico:'ti-topology-star'},
+  {name:'LRO LROC NAC/WAC',src:'NASA',type:'Orbital imagery',size:'3.2 TB',status:'Active',col:'#639922',ico:'ti-photo'},
+  {name:'NASA Mini-RF',src:'NASA',type:'Radar polarimetry',size:'560 GB',status:'Processing',col:'#A32D2D',ico:'ti-waves'},
+];
+const hazards=[
+  {name:'Crater C-14',desc:'340m dia. · Depth 62m · Rim slope 22°',sev:'crit',ico:'ti-circle-dotted'},
+  {name:'Boulder field B-09',desc:'18 boulders/km² · Max height 4m',sev:'crit',ico:'ti-stack-2'},
+  {name:'Steep slope S-03',desc:'Max slope 18.4° · 2.1km stretch',sev:'med',ico:'ti-slope-descend'},
+  {name:'Crater C-09',desc:'220m dia. · Rim slope 16°',sev:'med',ico:'ti-circle-dotted'},
+  {name:'Boulder field B-12',desc:'9 boulders/km² · Near WP-4',sev:'med',ico:'ti-stack-2'},
+  {name:'Shadow region SH-12',desc:'PSR · No solar · 3.8km²',sev:'low',ico:'ti-moon-stars'},
+  {name:'Soft regolith R-07',desc:'Potential sink risk · 0.8km²',sev:'low',ico:'ti-layers'},
+];
+const depthD=[1.2,1.8,2.4,3.1,2.9,3.8,4.2,3.5,2.7,1.9,1.5,2.1];
+const depthL=['A1','A2','A3','B1','B2','B3','B4','C1','C2','C3','D1','D2'];
+
+let showIce=true,showHaz=true,showSit=true;
+let mapFrames={};
+
+function buildBarChart(cid,lid){
+  const bc=document.getElementById(cid),bl=document.getElementById(lid);
+  if(!bc||!bl)return;
+  const mx=Math.max(...depthD);
+  bc.innerHTML='';bl.innerHTML='';
+  depthD.forEach((d,i)=>{
+    const bar=document.createElement('div');
+    bar.className='b';
+    bar.style.height=Math.round((d/mx)*100)+'%';
+    bar.style.background=d>3?'#185FA5':d>2?'#1D9E75':'#9FE1CB';
+    bar.title=d+'m';
+    bc.appendChild(bar);
+    const lb=document.createElement('div');
+    lb.className='bl';lb.textContent=depthL[i];
+    bl.appendChild(lb);
+  });
+}
+
+function buildSiteList(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.innerHTML='';
+  allSites.forEach((s,i)=>{
+    const div=document.createElement('div');
+    div.className='si'+(i===0?' sel':'');
+    div.innerHTML=`<div class="sn">${s.id} · ${s.name}${s.badge?`<span class="badge ${s.badge==='Best'?'bs':s.badge==='Risky'?'bd':'bw'}" style="font-size:9px;padding:1px 6px">${s.badge}</span>`:''}</div><div class="sb" style="background:${s.score>80?'#1D9E75':s.score>65?'#639922':'#BA7517'};width:${s.score}%"></div><div class="sm">Score: ${s.score}% · Slope: ${s.slope} · Ice: ${s.ice}% · Sunlit: ${s.sunlit}</div>`;
+    div.onclick=()=>{
+      document.querySelectorAll(`#${id} .si`).forEach(x=>x.classList.remove('sel'));
+      div.classList.add('sel');
+      showSiteDetail(s);
+    };
+    el.appendChild(div);
+  });
+}
+
+function showSiteDetail(s){
+  const el=document.getElementById('site-detail');
+  if(!el)return;
+  el.innerHTML=`<div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px">${s.id} — ${s.name}</div><div class="stat-grid"><div class="stat-box"><div class="sv">${s.score}%</div><div class="sl">Safety score</div></div><div class="stat-box"><div class="sv">${s.slope}</div><div class="sl">Max slope</div></div><div class="stat-box"><div class="sv">${s.ice}%</div><div class="sl">Ice proximity</div></div><div class="stat-box"><div class="sv">${s.sunlit}</div><div class="sl">Solar access</div></div></div><div style="margin-top:10px"><button class="btn btn-p" style="width:100%;justify-content:center;font-size:11px" onclick="quickAI('land','Run SHAP explainability analysis for landing site ${s.id} ${s.name} and explain all feature contributions to the ${s.score}% safety score')">SHAP explain ${s.id} ↗</button></div>`;
+}
+
+function buildHazardList(){
+  const el=document.getElementById('hazard-list');
+  if(!el)return;
+  el.innerHTML='';
+  hazards.forEach(h=>{
+    const cls=h.sev==='crit'?'hcrit':h.sev==='med'?'hmed':'hlow';
+    const badgeCls=h.sev==='crit'?'bd':h.sev==='med'?'bw':'bi';
+    const badgeTxt=h.sev==='crit'?'Critical':h.sev==='med'?'Moderate':'Monitor';
+    const div=document.createElement('div');
+    div.className=`hitem ${cls}`;
+    div.innerHTML=`<div class="hico"><i class="ti ${h.ico}" aria-hidden="true"></i></div><div class="hinfo" style="flex:1;min-width:0"><div style="font-size:12px;font-weight:500;color:var(--color-text-primary)">${h.name}</div><div style="font-size:10px;color:var(--color-text-tertiary)">${h.desc}</div></div><span class="badge ${badgeCls}" style="font-size:9px;white-space:nowrap">${badgeTxt}</span>`;
+    div.onclick=()=>quickAI('haz',`Analyze hazard "${h.name}" (${h.desc}) and provide risk assessment and mitigation strategies for the Chandrayaan-2 rover mission`);
+    el.appendChild(div);
+  });
+}
+
+function buildDatasets(){
+  const el=document.getElementById('ds-list');
+  if(!el)return;
+  el.innerHTML='';
+  datasets.forEach(d=>{
+    const div=document.createElement('div');
+    div.className='ds-row';
+    const isActive=d.status==='Active';
+    div.innerHTML=`<div class="ds-icon" style="background:${d.col}22;color:${d.col}"><i class="ti ${d.ico}" aria-hidden="true"></i></div><div class="ds-info"><div class="ds-name">${d.name}</div><div class="ds-meta">${d.src} · ${d.type} · ${d.size}</div></div><span class="${isActive?'badge bs':'badge bw'}" style="font-size:11px">${isActive?'<i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i> Active':'<i class="ti ti-clock" style="font-size:10px" aria-hidden="true"></i> Processing'}</span>`;
+    div.onclick=()=>quickAI('ds',`Tell me about the ${d.name} dataset: what data it provides, its spatial resolution, and how it is used for south polar ice detection`);
+    el.appendChild(div);
+  });
+}
+
+function buildWaypoints(){
+  const el=document.getElementById('wp-list');
+  if(!el)return;
+  el.innerHTML='';
+  waypoints.forEach((w,i)=>{
+    const div=document.createElement('div');
+    div.style.cssText='display:flex;align-items:center;gap:8px;padding:7px 14px;border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer;font-size:12px';
+    div.innerHTML=`<div style="width:22px;height:22px;border-radius:50%;background:${w.done?'#1D9E75':'var(--color-background-secondary)'};border:1.5px solid ${w.done?'#1D9E75':'var(--color-border-secondary)'};display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;color:${w.done?'#fff':'var(--color-text-tertiary)'}">${w.done?'<i class="ti ti-check" aria-hidden="true"></i>':i+1}</div><div style="flex:1"><div style="font-weight:500;color:var(--color-text-primary)">${w.n} · ${w.label}</div><div style="font-size:10px;color:var(--color-text-tertiary)">${w.sci}</div></div>`;
+    div.onclick=()=>quickAI('rover',`Plan activities at rover waypoint ${w.n} "${w.label}" for science objective: ${w.sci}. Include time allocation and equipment needed.`);
+    el.appendChild(div);
+  });
+}
+
+function drawMap(canvasId,opts={}){
+  const canvas=document.getElementById(canvasId);
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const w=canvas.width,h=canvas.height;
+  if(!w||!h)return;
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle='#060a12';ctx.fillRect(0,0,w,h);
+  for(let i=0;i<60;i++){
+    const sx=((Math.sin(i*137.5+1)*0.5+0.5))*w,sy=((Math.cos(i*97.3+2)*0.5+0.5))*h;
+    ctx.fillStyle=`rgba(255,255,255,${Math.random()<0.1?0.8:0.4})`;
+    ctx.beginPath();ctx.arc(sx,sy,.6,0,Math.PI*2);ctx.fill();
+  }
+  ctx.strokeStyle='rgba(255,255,255,0.04)';ctx.lineWidth=0.5;
+  for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(w*i/4,0);ctx.lineTo(w*i/4,h);ctx.stroke();ctx.beginPath();ctx.moveTo(0,h*i/4);ctx.lineTo(w,h*i/4);ctx.stroke();}
+  if(opts.showIce!==false&&showIce){
+    iceZones.forEach(z=>{
+      const grd=ctx.createRadialGradient(z.x*w,z.y*h,0,z.x*w,z.y*h,z.r*w);
+      const a=z.prob;
+      if(a>.7){grd.addColorStop(0,`rgba(29,158,117,${a*.8})`);grd.addColorStop(.6,`rgba(15,110,86,${a*.4})`);grd.addColorStop(1,'transparent');}
+      else if(a>.5){grd.addColorStop(0,`rgba(55,138,221,${a*.8})`);grd.addColorStop(.6,`rgba(24,95,165,${a*.4})`);grd.addColorStop(1,'transparent');}
+      else{grd.addColorStop(0,`rgba(99,153,34,${a*.7})`);grd.addColorStop(.6,`rgba(59,109,17,${a*.35})`);grd.addColorStop(1,'transparent');}
+      ctx.fillStyle=grd;ctx.beginPath();ctx.arc(z.x*w,z.y*h,z.r*w,0,Math.PI*2);ctx.fill();
+    });
+  }
+  if(opts.showHaz!==false&&showHaz){
+    craters.forEach(c=>{
+      ctx.strokeStyle='rgba(186,117,23,0.8)';ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.arc(c.x*w,c.y*h,c.r*w,0,Math.PI*2);ctx.stroke();
+      const ig=ctx.createRadialGradient(c.x*w,c.y*h,0,c.x*w,c.y*h,c.r*w*.8);
+      ig.addColorStop(0,'rgba(90,50,5,.4)');ig.addColorStop(1,'transparent');
+      ctx.fillStyle=ig;ctx.beginPath();ctx.arc(c.x*w,c.y*h,c.r*w*.8,0,Math.PI*2);ctx.fill();
+    });
+  }
+  if(opts.showSit!==false&&showSit){
+    const t=Date.now()/900;
+    sites.forEach(s=>{
+      const pulse=6+Math.sin(t+s.score*.1)*2;
+      ctx.strokeStyle='rgba(239,159,39,.8)';ctx.lineWidth=1;
+      ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(s.x*w,s.y*h,pulse,0,Math.PI*2);ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle='#EF9F27';ctx.beginPath();ctx.arc(s.x*w,s.y*h,4,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,.9)';ctx.font='9px sans-serif';ctx.textAlign='left';
+      ctx.fillText(s.name,s.x*w+7,s.y*h+3);
+    });
+  }
+  if(opts.rover){
+    const wps=[{x:.28,y:.18},{x:.30,y:.26},{x:.34,y:.32},{x:.33,y:.38},{x:.31,y:.43},{x:.30,y:.50},{x:.29,y:.56},{x:.28,y:.60}];
+    ctx.strokeStyle='rgba(239,159,39,.6)';ctx.lineWidth=2;ctx.setLineDash([5,4]);
+    ctx.beginPath();wps.forEach((p,i)=>i?ctx.lineTo(p.x*w,p.y*h):ctx.moveTo(p.x*w,p.y*h));ctx.stroke();
+    ctx.setLineDash([]);
+    wps.forEach((p,i)=>{
+      ctx.fillStyle=i<3?'#1D9E75':'rgba(239,159,39,.7)';
+      ctx.beginPath();ctx.arc(p.x*w,p.y*h,4,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='8px sans-serif';ctx.textAlign='left';
+      ctx.fillText('WP-'+i,p.x*w+6,p.y*h+3);
+    });
+  }
+  mapFrames[canvasId]=requestAnimationFrame(()=>drawMap(canvasId,opts));
+}
+
+function resizeCanvas(id){
+  const c=document.getElementById(id);if(!c)return;
+  const p=c.parentElement;c.width=p.clientWidth;c.height=p.clientHeight;
+}
+
+function setupMapEvents(cid,coId,ttId,zones,sitesArr){
+  const canvas=document.getElementById(cid);
+  if(!canvas)return;
+  canvas.addEventListener('mousemove',e=>{
+    const r=canvas.getBoundingClientRect();
+    const mx=(e.clientX-r.left)/r.width,my=(e.clientY-r.top)/r.height;
+    const lon=((mx-.5)*360).toFixed(1);
+    const lat=(88-my*10).toFixed(1);
+    const co=document.getElementById(coId);
+    if(co)co.textContent=`${lat}°S  ${lon>0?lon+'°E':Math.abs(lon)+'°W'}`;
+    const tt=document.getElementById(ttId);if(!tt)return;
+    let hit=null;
+    if(zones)zones.forEach(z=>{const dx=mx-z.x,dy=my-z.y;if(Math.sqrt(dx*dx+dy*dy)<z.r*1.1)hit={type:'zone',...z};});
+    if(!hit&&sitesArr)sitesArr.forEach(s=>{const dx=mx-s.x,dy=my-s.y;if(Math.sqrt(dx*dx+dy*dy)<.04)hit={type:'site',...s};});
+    if(hit){
+      tt.style.display='block';
+      const lx=e.clientX-r.left+10,ly=e.clientY-r.top-90;
+      tt.style.left=lx+'px';tt.style.top=Math.max(0,ly)+'px';
+      if(hit.type==='zone'){
+        const t=document.getElementById(ttId.replace('tt','ttt'));if(t)t.textContent=hit.name;
+        const p=document.getElementById(ttId+'p')||document.getElementById(ttId.replace('tt','ttp'));
+        const cl=document.getElementById(ttId.replace('tt','ttc'));
+        const d=document.getElementById(ttId.replace('tt','ttd'));
+        const sv=document.getElementById(ttId.replace('tt','tts'));
+        const cv=document.getElementById(ttId.replace('tt','ttcl'));
+        if(p)p.textContent=Math.round(hit.prob*100)+'%';
+        if(cl)cl.textContent=hit.conc||'—';
+        if(cv)cv.textContent=hit.conc||'—';
+        if(d)d.textContent=hit.depth||'—';
+        if(sv)sv.textContent=hit.safety||'—';
+      } else {
+        const t=document.getElementById(ttId.replace('tt','ttt'));if(t)t.textContent=hit.name;
+        const p=document.getElementById(ttId.replace('tt','ttp'));
+        const c=document.getElementById(ttId.replace('tt','ttc'));
+        const d=document.getElementById(ttId.replace('tt','ttd'));
+        if(p)p.textContent=(hit.score||'—')+'%';
+        if(c)c.textContent=hit.slope||'—';
+        if(d)d.textContent=hit.sunlit||'—';
+      }
+    } else tt.style.display='none';
+  });
+  canvas.addEventListener('click',e=>{
+    const r=canvas.getBoundingClientRect();
+    const mx=(e.clientX-r.left)/r.width,my=(e.clientY-r.top)/r.height;
+    iceZones.forEach(z=>{const dx=mx-z.x,dy=my-z.y;if(Math.sqrt(dx*dx+dy*dy)<z.r*1.1)quickAI('main',`Deep analysis of ${z.name}: ice probability ${Math.round(z.prob*100)}%, concentration class ${z.conc}, estimated depth ${z.depth}. Recommend science targets and rover stops.`);});
+    if(sitesArr)sitesArr.forEach(s=>{const dx=mx-s.x,dy=my-s.y;if(Math.sqrt(dx*dx+dy*dy)<.04)quickAI('land',`Detailed safety analysis for landing site ${s.name}: score ${s.score}%, slope ${s.slope}, ice ${s.ice}%, sunlit ${s.sunlit}`);});
+  });
+}
+
+function toggleL(el,type){
+  el.classList.toggle('on');
+  if(type==='ice')showIce=el.classList.contains('on');
+  if(type==='haz')showHaz=el.classList.contains('on');
+  if(type==='sit')showSit=el.classList.contains('on');
+}
+
+function goPage(id,tabEl){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg)pg.classList.add('active');
+  if(tabEl)tabEl.classList.add('active');
+  setTimeout(()=>{
+    ['mc1','mc2','mc3','mc4'].forEach(id=>{resizeCanvas(id);});
+    if(id==='rover')drawRover();
+  },50);
+}
+
+function goPageBtn(id){
+  const tabs=document.querySelectorAll('.ntab');
+  const map={'overview':0,'ice':1,'landing':2,'rover':3,'hazard':4,'datasets':5,'ai':6};
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg)pg.classList.add('active');
+  const tab=tabs[map[id]];
+  if(tab)tab.classList.add('active');
+  setTimeout(()=>{['mc1','mc2','mc3','mc4'].forEach(c=>{resizeCanvas(c);});},50);
+}
+
+function drawRover(){
+  resizeCanvas('mc4');
+  if(mapFrames['mc4'])cancelAnimationFrame(mapFrames['mc4']);
+  drawMap('mc4',{rover:true});
+}
+
+const systemPrompt=`You are LunarAI, an expert AI mission assistant for the Chandrayaan-2 South Polar Ice Detection Mission. You have deep knowledge of:
+- Chandrayaan-2 instruments: DFSAR (Dual Frequency SAR), OHRC (Orbiter High Resolution Camera), TMC (Terrain Mapping Camera), IIRS (Imaging IR Spectrometer)
+- NASA LRO instruments: LROC (Lunar Reconnaissance Orbiter Camera), LOLA (Lunar Orbiter Laser Altimeter), Mini-RF radar
+- AI models: U-Net for ice segmentation, DeepLabV3+ for terrain, YOLOv11 for hazard detection, Mask R-CNN for crater mapping, EfficientNet + XGBoost for classification, RL for rover navigation, SHAP/LIME for explainability
+- Mission objectives: detect subsurface ice, classify concentration (High/Medium/Low), generate probability maps, identify safe landing zones, plan rover traversal paths, reduce mission risk
+- South polar geography: Shackleton crater, Haworth crater, Nobile crater, Amundsen crater, Malapert massif, permanently shadowed regions (PSRs)
+- Current mission status: 78.4% ice probability score, 14 landing candidates identified, SH-01 Shackleton Rim top site (92% safety), 7 hazards mapped, rover traverse 12.4km planned, 38% complete
+
+Provide expert, scientifically accurate responses. Be specific with numbers, model architectures, and data sources. Keep responses clear and actionable for mission scientists. Format with short paragraphs. Max 280 words.`;
+
+async function callAI(prompt,areaId,inputId){
+  const area=document.getElementById(areaId);
+  if(!area)return;
+  const uMsg=document.createElement('div');
+  uMsg.className='ai-msg ai-user';uMsg.textContent=prompt;
+  area.appendChild(uMsg);
+  const lMsg=document.createElement('div');
+  lMsg.className='ai-msg ai-bot ai-loading';lMsg.textContent='Analyzing...';
+  area.appendChild(lMsg);
+  area.scrollTop=area.scrollHeight;
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-6',
+        max_tokens:1000,
+        system:systemPrompt,
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    const d=await r.json();
+    const txt=d.content&&d.content[0]&&d.content[0].text?d.content[0].text:'Response received.';
+    lMsg.className='ai-msg ai-bot';
+    lMsg.style.whiteSpace='pre-wrap';
+    lMsg.textContent=txt;
+  }catch(e){
+    lMsg.className='ai-msg ai-bot';
+    lMsg.textContent='Unable to connect to AI engine. Please check your connection and try again. Error: '+e.message;
+  }
+  area.scrollTop=area.scrollHeight;
+  if(inputId){const inp=document.getElementById(inputId);if(inp)inp.value='';}
+}
+
+const aiAreas={
+  ice:['ice-ai-area','ice-input'],
+  land:['land-ai-area','land-input'],
+  rover:['rover-ai-area','rover-input'],
+  haz:['haz-ai-area','haz-input'],
+  ds:['ds-ai-area','ds-input'],
+  main:['main-ai-area','main-input']
+};
+
+function quickAI(key,prompt){const[area,inp]=aiAreas[key];callAI(prompt,area,null);}
+function sendAI(key){
+  const[area,inp]=aiAreas[key];
+  const el=document.getElementById(inp);
+  if(!el||!el.value.trim())return;
+  callAI(el.value.trim(),area,inp);
+}
+function runAI(prompt){callAI(prompt,'main-ai-area','main-input');goPageBtn('ai');}
+
+document.querySelectorAll('.ai-input-row textarea').forEach(ta=>{
+  ta.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();
+      const key=ta.id.replace('-input','').replace('ice','ice').replace('land','land').replace('rover','rover').replace('haz','haz').replace('ds','ds').replace('main','main');
+      sendAI(key);
+    }
+  });
+});
+
+function init(){
+  buildBarChart('bc1','bl1');buildBarChart('bc2','bl2');
+  buildSiteList('slist1');buildSiteList('slist2');
+  buildHazardList();buildDatasets();buildWaypoints();
+  showSiteDetail(allSites[0]);
+  ['mc1','mc2','mc3','mc4'].forEach(id=>resizeCanvas(id));
+  setTimeout(()=>{
+    drawMap('mc1',{});
+    drawMap('mc2',{showSit:false});
+    drawMap('mc3',{showIce:false,showHaz:false});
+    drawMap('mc4',{rover:true});
+    setupMapEvents('mc1','coord1','tt1',iceZones,sites);
+    setupMapEvents('mc2','coord2','tt2',iceZones,null);
+    setupMapEvents('mc3','coord3','tt3',null,sites);
+  },200);
+}
+init();
+</script>
